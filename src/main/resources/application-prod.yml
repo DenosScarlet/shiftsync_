@@ -1,0 +1,46 @@
+# Профиль для облачного окружения (Render).
+# Включается переменной SPRING_PROFILES_ACTIVE=prod.
+# Секреты и подключение к Neon задаются переменными окружения, а не в этом файле.
+
+spring:
+  # В контейнере нет Docker, а compose.yaml в образ не копируется.
+  docker:
+    compose:
+      enabled: false
+
+  datasource:
+    hikari:
+      # Neon Free: соединений мало, приложению хватает небольшого пула.
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 30000
+      idle-timeout: 300000
+      max-lifetime: 600000
+
+  jpa:
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+server:
+  # Корректные scheme/host при работе за прокси Render.
+  forward-headers-strategy: framework
+  tomcat:
+    threads:
+      # Экономим память на инстансе 512 МБ.
+      max: 20
+
+app:
+  websocket:
+    allowed-origin-patterns: "${APP_WEBSOCKET_ALLOWED_ORIGIN_PATTERNS:*}"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+logging:
+  level:
+    root: INFO

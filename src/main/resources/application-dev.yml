@@ -1,0 +1,6 @@
+# Профиль для локальной разработки (включается по умолчанию, см. spring.profiles.default).
+# Этот секрет только для разработки; на Heroku используется переменная окружения JWT_SECRET.
+app:
+  security:
+    jwt:
+      secret: dev-only-secret-key-change-me-0123456789abcdef

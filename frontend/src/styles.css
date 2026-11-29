@@ -1,0 +1,160 @@
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --text: #1c1e29;
+  --muted: #6b7080;
+  --border: #dde0ea;
+  --primary: #4f46e5;
+  --primary-text: #ffffff;
+  --danger: #c62828;
+  --ok: #2e7d32;
+  --free: #f59e0b;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12131a;
+    --surface: #1c1e29;
+    --text: #eceef5;
+    --muted: #9aa0b4;
+    --border: #2f3245;
+    --primary: #7c74ff;
+    --primary-text: #10101a;
+    --danger: #ef7b7b;
+    --ok: #6fcf75;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.4;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3 { margin: 0.4em 0; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1rem; }
+a { color: var(--primary); }
+.muted { color: var(--muted); }
+.center { text-align: center; padding: 24px; }
+.error { color: var(--danger); margin: 8px 0; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.row.between { justify-content: space-between; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+
+/* ---------- каркас приложения ---------- */
+.app { min-height: 100%; display: flex; flex-direction: column; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+}
+.brand { font-weight: 700; color: var(--primary); }
+.topbar-right { display: flex; gap: 12px; align-items: center; font-size: 0.9rem; }
+
+.content {
+  flex: 1; width: 100%; max-width: 720px; margin: 0 auto;
+  padding: 12px 16px calc(84px + env(safe-area-inset-bottom));
+}
+
+.bottom-nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  display: flex; background: var(--surface); border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.bottom-nav a {
+  flex: 1; text-align: center; padding: 14px 8px;
+  color: var(--muted); text-decoration: none; font-weight: 600;
+}
+.bottom-nav a.active { color: var(--primary); box-shadow: inset 0 3px 0 var(--primary); }
+
+/* ---------- формы и кнопки (шрифт 16px: iOS не приближает страницу при вводе) ---------- */
+input, select, textarea, button { font: inherit; font-size: 16px; }
+
+input, select {
+  width: 100%; padding: 10px 12px; color: var(--text);
+  background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+}
+input[type='checkbox'] { width: auto; }
+
+button {
+  padding: 10px 16px; border: 0; border-radius: 10px; cursor: pointer;
+  background: var(--primary); color: var(--primary-text); font-weight: 600;
+}
+button:disabled { opacity: 0.6; cursor: default; }
+button.secondary { background: transparent; color: var(--primary); border: 1px solid var(--border); }
+button.danger { background: transparent; color: var(--danger); border: 1px solid var(--border); }
+button.link { background: none; color: var(--primary); padding: 4px 0; font-weight: 500; }
+button.small { padding: 6px 12px; font-size: 14px; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+}
+.link-card { display: block; text-decoration: none; color: var(--text); font-weight: 600; }
+.form { display: grid; gap: 12px; margin: 12px 0; }
+.form label { display: grid; gap: 4px; font-size: 0.9rem; color: var(--muted); }
+.form label.check { display: flex; align-items: center; gap: 8px; color: var(--text); }
+.form .row input { flex: 1; min-width: 0; }
+.field-label { font-size: 0.9rem; color: var(--muted); margin: 8px 0 4px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.grid3 { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 8px; }
+@media (max-width: 420px) { .grid2 { grid-template-columns: 1fr; } }
+
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 8px 12px; }
+.chip.on { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
+
+.code {
+  display: block; padding: 8px 10px; margin-bottom: 8px; border-radius: 8px;
+  background: var(--bg); border: 1px solid var(--border); word-break: break-all; user-select: all;
+}
+
+/* ---------- вход ---------- */
+.auth { max-width: 420px; margin: 0 auto; padding: 32px 16px; }
+.auth h1 { color: var(--primary); text-align: center; }
+.auth > .muted { text-align: center; }
+
+/* ---------- вкладки группы ---------- */
+.tabs { display: flex; gap: 4px; overflow-x: auto; margin: 8px 0 12px; border-bottom: 1px solid var(--border); }
+.tab { background: none; color: var(--muted); border-radius: 0; padding: 10px 12px; white-space: nowrap; }
+.tab.on { color: var(--primary); box-shadow: inset 0 -3px 0 var(--primary); }
+.badge {
+  display: inline-block; min-width: 20px; margin-left: 6px; padding: 0 6px; border-radius: 10px;
+  background: var(--danger); color: #fff; font-size: 12px; text-align: center;
+}
+
+/* ---------- календарь ---------- */
+.weeknav { display: flex; gap: 8px; align-items: center; margin: 8px 0 12px; }
+.weeknav-label { flex: 1; text-align: center; font-weight: 600; }
+.weeknav button { padding: 8px 14px; }
+.day h3 { margin-top: 16px; color: var(--muted); }
+.occ { display: grid; gap: 4px; border-left: 5px solid var(--primary); }
+.occ.free { border-left-style: dashed; opacity: 0.8; }
+.occ-time { font-weight: 700; font-variant-numeric: tabular-nums; }
+.slot { display: flex; justify-content: space-between; border-left: 5px solid var(--ok); }
+
+/* ---------- чат ---------- */
+.chat { display: flex; flex-direction: column; gap: 8px; }
+.chat-status { font-size: 0.85rem; color: var(--muted); }
+.chat-status.ok { color: var(--ok); }
+.chat-list {
+  display: flex; flex-direction: column; gap: 6px; height: calc(100vh - 340px); min-height: 240px;
+  overflow-y: auto; padding: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+}
+.msg { align-self: flex-start; max-width: 80%; padding: 6px 10px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); }
+.msg.mine { align-self: flex-end; background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
+.msg-author { font-size: 0.75rem; font-weight: 700; opacity: 0.8; }
+.msg-text { white-space: pre-wrap; word-break: break-word; }
+.msg-time { font-size: 0.7rem; opacity: 0.7; text-align: right; }
+.chat-form { display: flex; gap: 8px; }
+.chat-form input { flex: 1; min-width: 0; }

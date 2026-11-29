@@ -1,0 +1,38 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+#
+# Подключите репозиторий в Render → New → Blueprint, и сервис создастся
+# с этими настройками. Значения с sync: false Render спросит при создании.
+services:
+  - type: web
+    name: shiftsync
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    autoDeploy: true
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+
+      # Render сгенерирует длинный случайный секрет (нужно >= 32 байт).
+      - key: JWT_SECRET
+        generateValue: true
+
+      # Данные подключения к Neon (вставьте свои значения в dashboard).
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+
+      # Ограничение памяти JVM на free-инстансе (512 МБ).
+      - key: JAVA_TOOL_OPTIONS
+        value: "-XX:MaxRAMPercentage=65 -XX:+UseSerialGC -XX:+ExitOnOutOfMemoryError"
+
+      # Для учебного проекта достаточно "*": фронтенд и API на одном origin.
+      # После появления домена можно указать https://<app>.onrender.com.
+      - key: APP_WEBSOCKET_ALLOWED_ORIGIN_PATTERNS
+        value: "*"

@@ -1,0 +1,28 @@
+# Git / IDE
+.git
+.gitignore
+.gitattributes
+.idea
+.vscode
+
+# Зависимости и результаты локальных сборок
+node_modules
+frontend/node_modules
+frontend/dist
+target
+
+# Статику собираем заново внутри Docker, чтобы не тащить устаревшие хэши
+src/main/resources/static
+
+# Локальная инфраструктура и документация
+compose.yaml
+HELP.md
+README.md
+DEPLOY.md
+
+# Maven wrapper не нужен: в Docker используется образ maven
+.mvn
+mvnw
+mvnw.cmd
+
+*.log
