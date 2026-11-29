@@ -222,3 +222,19 @@ docker compose down
   после появления постоянного домена лучше указать `https://<app>.onrender.com`.
 - `/actuator/health` открыт специально для health check; остальные actuator-эндпоинты
   не экспортируются.
+
+---
+
+## 9. Что уже проверено локально
+
+- `docker build -t shiftsync:local .` проходит целиком (Node → Maven → JRE),
+  образ ~690 МБ;
+- контейнер с профилем `prod` стартует, Flyway применяет/валидирует 6 миграций;
+- `/actuator/health` отвечает `200 {"status":"UP"}`;
+- фронтенд в образе открывается без ошибки `Cannot read properties of null
+  (reading 'useRef')` — в бандле одна копия React (`npm ls react` → одна версия);
+- регистрация, создание группы и чат через WebSocket работают на этом же образе
+  с локальным Postgres 17.
+
+То есть в Render уезжает ровно та конфигурация, которая уже проверена.
+

@@ -12,10 +12,13 @@ spring:
     hikari:
       # Neon Free: соединений мало, приложению хватает небольшого пула.
       maximum-pool-size: 5
-      minimum-idle: 1
+      # 0 idle-соединений: Neon «засыпает» через 5 минут без запросов и не тратит
+      # бесплатные CU-часы, пока приложением никто не пользуется.
+      minimum-idle: 0
       connection-timeout: 30000
-      idle-timeout: 300000
-      max-lifetime: 600000
+      idle-timeout: 60000
+      max-lifetime: 1800000
+      keepalive-time: 0
 
   jpa:
     properties:
