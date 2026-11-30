@@ -58,6 +58,9 @@ EXPOSE 8080
 # 65% от лимита памяти контейнера (на free-плане Render это 512 МБ):
 # остальное уходит на metaspace, code cache и стеки потоков.
 # SerialGC дешевле для 0.1 CPU, ExitOnOutOfMemoryError перезапускает контейнер вместо зависания.
-ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=65 -XX:+UseSerialGC -XX:+ExitOnOutOfMemoryError"
+# TieredStopAtLevel=1 (только C1) заметно ускоряет старт JVM на слабом CPU:
+# для free-плана Render важнее время запуска, чем пиковая производительность.
+# PerfDisableSharedMem убирает запись hsperfdata в /tmp.
+ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=65 -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:+PerfDisableSharedMem -XX:+ExitOnOutOfMemoryError"
 
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]

@@ -28,9 +28,9 @@ services:
       - key: SPRING_DATASOURCE_PASSWORD
         sync: false
 
-      # Ограничение памяти JVM на free-инстансе (512 МБ).
+      # Ограничение памяти JVM на free-инстансе (512 МБ) и ускорение старта.
       - key: JAVA_TOOL_OPTIONS
-        value: "-XX:MaxRAMPercentage=65 -XX:+UseSerialGC -XX:+ExitOnOutOfMemoryError"
+        value: "-XX:MaxRAMPercentage=65 -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:+PerfDisableSharedMem -XX:+ExitOnOutOfMemoryError"
 
       # Для учебного проекта достаточно "*": фронтенд и API на одном origin.
       # После появления домена можно указать https://<app>.onrender.com.

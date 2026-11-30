@@ -1,0 +1,15 @@
+# Реверс-прокси ShiftSync (Cloudflare Workers).
+# Деплой: cd infra/cloudflare-worker && npx wrangler deploy
+name = "shiftsync"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Бесплатный адрес вида https://shiftsync.<account>.workers.dev
+workers_dev = true
+
+# Прогрев Render в рабочие часы: каждые 10 минут с 05:00 до 20:50 UTC
+# (08:00–23:50 МСК). Render засыпает через 15 минут без трафика,
+# поэтому днём сервис остаётся тёплым, а ночью спит и не жжёт лимит 750 ч/мес.
+# Итого ~16 ч/сутки ≈ 500 ч/мес.
+[triggers]
+crons = ["*/10 5-20 * * *"]

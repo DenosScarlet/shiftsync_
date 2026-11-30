@@ -20,6 +20,9 @@ HELP.md
 README.md
 DEPLOY.md
 
+# Cloudflare Worker живёт отдельно от Java-образа
+infra
+
 # Maven wrapper не нужен: в Docker используется образ maven
 .mvn
 mvnw
